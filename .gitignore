@@ -1,0 +1,18 @@
+# 환경변수 (로컬 개발용 — 실제 값은 .env에 저장)
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*

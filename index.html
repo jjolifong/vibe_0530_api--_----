@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPC/CPC 특허 분류 자동 탐색</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__badge">Gemini 1.5 Flash</div>
+        <h1>IPC/CPC 특허 분류 자동 탐색</h1>
+        <p class="header__desc">
+          기술 키워드나 설명을 입력하면 관련 IPC/CPC 코드를 추천합니다.
+        </p>
+      </header>
+
+      <main>
+        <section class="panel input-panel">
+          <label for="techInput" class="label">기술 키워드 / 설명</label>
+          <textarea
+            id="techInput"
+            rows="5"
+            placeholder="예: 리튬이온 배터리 팩의 열관리 및 냉각 채널 구조"
+          ></textarea>
+
+          <div class="quickstart">
+            <span class="quickstart__label">예시 질의</span>
+            <div class="quickstart__chips" id="exampleChips"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="searchBtn" class="btn btn--primary">
+              <span class="btn__text">IPC/CPC 탐색</span>
+              <span class="spinner hidden" id="btnSpinner" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="regenerateBtn" class="btn btn--secondary" disabled>
+              재생성
+            </button>
+          </div>
+        </section>
+
+        <section id="statusBar" class="status-bar hidden" aria-live="polite">
+          <div class="status-bar__message" id="statusMessage"></div>
+          <div class="status-bar__tokens" id="tokenUsage"></div>
+        </section>
+
+        <section id="guideBox" class="guide-box hidden">
+          <strong>입력 가이드</strong>
+          <p id="guideText"></p>
+        </section>
+
+        <section class="panel results-panel hidden" id="resultsPanel">
+          <div class="results-header">
+            <h2>추천 결과</h2>
+            <span class="results-count" id="resultsCount"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table id="resultsTable">
+              <thead>
+                <tr>
+                  <th>코드</th>
+                  <th>명칭</th>
+                  <th>추천 이유</th>
+                  <th>관련 키워드</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" id="csvBtn" class="btn btn--outline">CSV 다운로드</button>
+            <button type="button" id="copyBtn" class="btn btn--outline">클립보드 복사 (마크다운)</button>
+            <button type="button" id="notionBtn" class="btn btn--outline btn--notion">
+              Notion에 저장
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>API Key는 서버 프록시(<code>/api/ipc</code>)를 통해 보호됩니다.</p>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

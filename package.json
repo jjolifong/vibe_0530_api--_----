@@ -1,0 +1,16 @@
+{
+  "name": "ipc-cpc-patent-search",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gemini API 기반 IPC/CPC 특허 분류 자동 탐색 웹앱",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0"
+  }
+}
